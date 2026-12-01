@@ -10,9 +10,16 @@ from models import Customer, LedgerEntry, Shop
 from auth import hash_password, check_password, make_token, get_current_shop
 from ai_parser import parse_entry, transcribe
 from corrector import correct_item
+from fastapi.middleware.cors import CORSMiddleware
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # ---------- helpers ----------
 def my_customer(customer_id: int, db: Session, shop: Shop) -> Customer:
